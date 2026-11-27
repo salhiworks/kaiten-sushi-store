@@ -14,7 +14,7 @@ Dishes only ever point at paths on the store's own address. The original photos 
 /dishes/<dish-id>.webp
 ```
 
-`next.config.ts` proxies these paths to the original CDN addresses listed in `src/lib/menu/photo-sources.ts`. They are "afterFiles" rewrites, so a real file in `public/dishes/` with the same name is always served instead. That means:
+`next.config.mjs` proxies these paths to the original CDN addresses listed in `src/lib/menu/photo-sources.mjs`. They are "afterFiles" rewrites, so a real file in `public/dishes/` with the same name is always served instead. That means:
 - The conveyor's shading keeps working. It uses each photo as a CSS mask, and masks only load from the same address (or with CORS headers the CDN doesn't promise).
 - Replacing a photo needs no code change: add the file under `public/dishes/` and it takes over. (`.gitignore` keeps `public/dishes/*.webp` out of Git so the original photos are never committed by accident. Remove that rule to commit photos you own.)
 - The proxy needs a Node.js server (`next start`) or Vercel.
@@ -36,4 +36,4 @@ JPEG and AVIF are accepted too, up to 5 MB, but without transparency the photo's
 
 | Dish | Original source |
 | --- | --- |
-| Salmon nigiri, Tuna nigiri, Ebi nigiri, California roll, Dragon roll, Tamago nigiri, Salted edamame, Mochi ice cream | The 21st.dev demo of the Sushi Conveyor Belt Menu by DHxWhy; exact addresses in `src/lib/menu/photo-sources.ts` |
+| Salmon nigiri, Tuna nigiri, Ebi nigiri, California roll, Dragon roll, Tamago nigiri, Salted edamame, Mochi ice cream | The 21st.dev demo of the Sushi Conveyor Belt Menu by DHxWhy; exact addresses in `src/lib/menu/photo-sources.mjs` |

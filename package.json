@@ -9,9 +9,9 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
-    "build:demo": "node scripts/public-demo.mjs build",
+    "build:demo": "node scripts/public-demo.mjs build --webpack",
     "start:demo": "node scripts/public-demo.mjs start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",

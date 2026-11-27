@@ -1,7 +1,7 @@
 /*
  * Where each original dish photo comes from, until photos you own replace it (see docs/ASSETS.md).
  *
- * The menu always points at the store's own paths, /dishes/<id>.webp. next.config.ts proxies those paths to the original
+ * The menu always points at the store's own paths, /dishes/<id>.webp. next.config.mjs proxies those paths to the original
  * 21st.dev demo photos below, unless a file with the same name exists in public/dishes/: public files are served first, so a
  * replacement takes over as soon as it is added, one dish at a time.
  *
@@ -9,8 +9,12 @@
  * mask, and masks only load from the same origin or with CORS.
  *
  * The rights to these photos are unverified: the 21st.dev page labels the component MIT, which does not cover the photos.
+ *
+ * Plain JavaScript on purpose: next.config.mjs imports it, and Node.js loads that config with no compile step, so it can
+ * only import files Node.js runs as they are.
  */
-export const DISH_PHOTO_SOURCES: Record<string, string> = {
+/** @type {Record<string, string>} */
+export const DISH_PHOTO_SOURCES = {
   "salmon-nigiri": "https://cdn.21st.dev/assets/mirror/e2/e2e31360457e8c31fe830c89bb3e618ef982a6a04ba3f988b074abefad47ab4d.webp",
   "tuna-nigiri": "https://cdn.21st.dev/assets/mirror/dc/dc231956590214c669df43d2a95134c610bc01c4c8d5d245393fd48febc7b85d.webp",
   "ebi-nigiri": "https://cdn.21st.dev/assets/mirror/ed/ed19038aa3d0ffb2b16e8daa4b21968e16038e1638446a55c90551e1e16b6b9f.webp",

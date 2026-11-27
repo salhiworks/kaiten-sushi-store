@@ -58,6 +58,7 @@ Don't connect a real Supabase project to a Vercel demo: the demo ignores it anyw
 
 ## Good to know
 
+- **Older Linux hosts (Hostinger).** `npm run build` and `npm run build:demo` run `next build --webpack`. Since Next.js 16.3 its native compiler needs GLIBC 2.29 or newer, which Hostinger's build servers don't have, so Next.js falls back to its WebAssembly compiler, which can't run Turbopack or compile a TypeScript config. That's why the config is plain JavaScript (`next.config.mjs`). Webpack builds work everywhere; `npm run dev` still uses Turbopack. If a build log mentions `GLIBC_2.29`, check that the build command is `npm run build` (or `npm run build:demo`), not `next build`.
 - **Updates.** Pushing to the connected branch rebuilds the site on most hosts. Menu, price and hours changes made in the admin don't need a rebuild.
 - **Time zone.** Opening hours follow the time zone set in **Admin → Restaurant**, not the server's.
 - **Logs.** A failed order is logged on the server with the database's reason; guests see a plain-language message.

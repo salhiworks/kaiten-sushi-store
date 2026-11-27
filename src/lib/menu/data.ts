@@ -3,7 +3,7 @@ import type { Allergen, DishTag, MenuCategory, PlateTier, RestaurantSettings, Ti
 /**
  * Demo catalog, used when KAITEN_MODE is not "live". It matches the database seed in
  * supabase/migrations/*_kaiten_seed.sql: dish ids, copy, tiers and details come from the
- * original conveyor demo. Images use the store's own /dishes/<id>.webp paths (see src/lib/menu/photo-sources.ts).
+ * original conveyor demo. Images use the store's own /dishes/<id>.webp paths (see src/lib/menu/photo-sources.mjs).
  */
 
 export const DEMO_TIERS: Tier[] = [

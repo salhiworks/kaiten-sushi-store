@@ -10,7 +10,7 @@ import "server-only";
  *   default, so a deployment that forgets its configuration can never take real orders or read a
  *   restaurant's data.
  *
- * next.config.ts fixes KAITEN_MODE into each build, so a demo build stays a demo even if a host
+ * next.config.mjs fixes KAITEN_MODE into each build, so a demo build stays a demo even if a host
  * later sets KAITEN_MODE=live at runtime.
  */
 export const isLive = process.env.KAITEN_MODE === "live";

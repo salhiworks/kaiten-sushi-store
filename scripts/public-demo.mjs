@@ -2,7 +2,7 @@
 //   npm run build:demo   then   npm run start:demo   (extra arguments go to Next.js, e.g. npm run start:demo -- -p 4000)
 //
 // Every Supabase setting is set to empty for Next.js, so values from .env.local (or the host) can't reach the build, and
-// KAITEN_MODE is set to "demo", which next.config.ts then fixes into the build. Plain Node, so it works the same on every OS.
+// KAITEN_MODE is set to "demo", which next.config.mjs then fixes into the build. Plain Node, so it works the same on every OS.
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 
